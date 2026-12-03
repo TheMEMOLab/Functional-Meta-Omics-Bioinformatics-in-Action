@@ -540,14 +540,14 @@ We can run Kraken2 something like this:
 </div>
 
 ```bash
-/cluster/projects/nn9987k/UiO_BW_2025/HPC101/SLURM/srun.prarameters.Nonode.Account.sh 12 10G normal,bigmem,hugemem 20G nn9987k 02:00:00
+/cluster/projects/nn9987k/UiO_BW_2026/HPC101/SLURM/srun.prarameters.Nonode.Account.sh 12 10G normal,bigmem,hugemem 20G nn9987k 02:00:00
 
 ```
 2) Transfer one of the files to the localscratch for faster computation:
 
 
 ```
-rsync -aPLhv /cluster/projects/nn9987k/UiO_BW_2025/metaG/rawdata/FastPrep_1.fastq.gz $LOCALSCRATCH && cd $LOCALSCRATCH
+rsync -aPLhv /cluster/projects/nn9987k/UiO_BW_2026/metaG/rawdata/FastPrep_1.fastq.gz $LOCALSCRATCH && cd $LOCALSCRATCH
 
 ```
 
