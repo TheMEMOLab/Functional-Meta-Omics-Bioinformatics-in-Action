@@ -22,7 +22,7 @@ DNA extraction in the BIO326 course at NMBU for metagenomics
 All samples were sequenced using the PromethION and [basecalled by MinKNOW using Dorado](https://nanoporetech.com/platform/technology/basecalling) software produced something like this:
 
 ```bash
-ls /cluster/projects/nn9987k/UiO_BW_2025/metaG/rawdata/fastq_pass
+ls /cluster/projects/nn9987k/UiO_BW_2026/metaG/rawdata/fastq_pass
 ```
 
 <div style="background:#f3f3f3; padding:12px 16px; border-left:6px solid #34db66ff; border-radius:6px;">
@@ -74,7 +74,7 @@ Vortex_SRE_4    barcode13
 and use a loop:
 
 ```bash
- cat correlation.txt |while read -r line; do NAME=$(echo $line|awk '{print $1}'); BC=$(echo $line|awk '{print $2}'); echo $BC; zcat fastq_pass/$BC/*fastq.gz |pigz -p 12 >  rawdata/$NAME.fastq.gz; done
+ cat correlation.txt |while read -r line; do NAME=$(echo $line|awk '{print $2}'); BC=$(echo $line|awk '{print $1}'); echo $BC; zcat fastq_pass/$BC/*fastq.gz |pigz -p 12 >  rawdata/$NAME.fastq.gz; done
 ```
 Then we will end with something like:
 
@@ -104,7 +104,7 @@ Vortex_SRE_4.fastq.gz
 <div class="callout callout-important">
   <div class="callout-title">⚠️ Important</div>
   All thse files can be found here:
-  /cluster/projects/nn9987k/UiO_BW_2025/metaG/rawdata
+  /cluster/projects/nn9987k/UiO_BW_2026/metaG/rawdata
 </div>
 
 ## QC using Nanoplot:
@@ -136,7 +136,7 @@ An then let's copy the Reads to the $LOCALSCRATCH
 
 ```bash
 
-rsync -aPLh /cluster/projects/nn9987k/UiO_BW_2025/metaG/rawdata/*.fastq.gz $LOCALSCRATCH/ 
+rsync -aPLh /cluster/projects/nn9987k/UiO_BW_2026/metaG/rawdata/*.fastq.gz $LOCALSCRATCH/ 
 cd $LOCALSCRATCH
 
 ```
@@ -152,7 +152,12 @@ module load parallel/20240322-GCCcore-13.2.0
 
 
 ```bash
- parallel -j 12 "NanoPlot --fastq {} --N50 --loglength -o {}.Nanoplot.dir" ::: *.gz
+ parallel \
+ -j 12 "NanoPlot \
+ --fastq {} \
+ --N50 \
+ --loglength \
+ -o {}.Nanoplot.dir" ::: *.gz
 
 ```
 
