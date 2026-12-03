@@ -945,7 +945,7 @@ Last session we found the data generated in the workshop it is indeed usable. So
 <div class="callout callout-note">
   <div class="callout-title">💡 Note</div>
    All the results for the jobs are available at:
-   ```/cluster/projects/nn9987k/UiO_BW_2026/metaG/results```
+   <pre><code>/cluster/projects/nn9987k/UiO_BW_2026/metaG/results </pre></code>
 </div>
 
 ## 1. Cleanning the reads with Chopper:
