@@ -252,13 +252,13 @@ cd /cluster/projects/nn9987k/auve/metaG/results/NANOPLOT
 Download the NANOSTATS results from:
 
 ```console
-https://arken.nmbu.no/~auve/obw_2025/
+https://arken.nmbu.no/~auve/OBW/
 ```
 
 <div class="callout callout-note">
   <div class="callout-title">💡 Tip</div>
   If you have access to the terminal you can download the file by:
-``` wget https://arken.nmbu.no/~auve/obw_2025/NanoStats.dir.zip ```
+``` wget https://arken.nmbu.no/~auve/OBW/NanoStats.dir.zip ```
 </div>
 
 
@@ -562,28 +562,32 @@ conda activate /cluster/projects/nn9987k/.share/conda_environments/KRAKEN2
 ```
 
 ```bash
-kraken2 --db  /cluster/projects/nn9987k/.share/shared_databases/kraken2/PlusPF-8/ --threads $SLURM_CPUS_ON_NODE --output FastPrep_1.kraken2.nonames.out --report FastPrep_1.kraken2.report.tsv FastPrep_1.fastq.gz
+kraken2 \
+--db  /cluster/projects/nn9987k/.share/db/kraken2/PlusPF-8/ \
+--threads $SLURM_CPUS_ON_NODE \
+--output FastPrep_1.kraken2.nonames.out \
+--report FastPrep_1.kraken2.report.tsv FastPrep_1.fastq.gz
 ```
 It will produce a report like this:
 
 ```bash
-head -11 FastPrep_1.fastq.kraken2.report.tsv
+head -11 FastPrep_1.kraken2.report.tsv
 ```
 
 <details>
 
 ```
- 89.13  77005   77005   U       0       unclassified
- 10.87  9389    15      R       1       root
- 10.84  9369    148     R1      131567    cellular organisms
- 10.22  8827    1623    D       2           Bacteria
-  5.01  4329    157     K       1783272       Bacillati
-  3.47  2994    92      P       1239            Bacillota
-  1.28  1102    70      C       186801            Clostridia
-  0.78  673     6       O       3085636             Lachnospirales
-  0.77  664     58      F       186803                Lachnospiraceae
-  0.32  279     0       G       3031933                 Chordicoccus
-  0.32  279     279     S       2709410                   Chordicoccus furentiruminis
+ 92.93  80287   80287   U       0       unclassified
+  7.07  6107    6       R       1       root
+  7.06  6099    178     R1      131567    cellular organisms
+  6.05  5227    1654    D       2           Bacteria
+  2.61  2255    34      K       1783272       Bacillati
+  2.09  1806    43      P       1239            Bacillota
+  0.74  639     31      C       186801            Clostridia
+  0.43  375     6       O       3085636             Lachnospirales
+  0.43  369     41      F       186803                Lachnospiraceae
+  0.20  174     0       G       3031933                 Chordicoccus
+  0.20  174     174     S       2709410                   Chordicoccus furentiruminis
 ```
 
 </details>
@@ -637,7 +641,7 @@ https://arken.nmbu.no/~auve/obw_2025/kraken2Reports.zip
 <div class="callout callout-note">
   <div class="callout-title">💡 Note</div>
   If you have access to the terminal you can download the file by:
-   ``` wget https://arken.nmbu.no/~auve/obw_2025/kraken2Reports.zip ```
+   ``` wget https://arken.nmbu.no/~auve/OBW/kraken2Reports.zip ```
 </div>
 
 
