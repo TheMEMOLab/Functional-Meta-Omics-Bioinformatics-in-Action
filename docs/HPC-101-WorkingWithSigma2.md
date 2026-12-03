@@ -275,12 +275,12 @@ squeue -u $USER
 
 **Solution: we can use BLAST tool to align the sequence to all the predicted proteins in the Bacteroides51 genome and look for an ortholog of the a-amylase.**
 
-Let's enter to that directory and then copy some fasta files from the ```/cluster/projects/nn9987k/UiO_BW_2025```, this is a share directory we (teachers) will use to upload data for you. In this class we are using the files from ```/cluster/projects/nn9987k/UiO_BW_2025/HPC101/BLASTExample``` path.
+Let's enter to that directory and then copy some fasta files from the ```/cluster/projects/nn9987k/UiO_BW_2026```, this is a share directory we (teachers) will use to upload data for you. In this class we are using the files from ```/cluster/projects/nn9987k/UiO_BW_2026/HPC101/BLASTExample``` path.
 
 First take a look of the data
 
 ```bash
-tree /cluster/projects/nn9987k/UiO_BW_2025/HPC101/
+tree /cluster/projects/nn9987k/UiO_BW_2026/HPC101/
 ```
 
 <div style="background:#f3f3f3; padding:12px 16px; border-left:6px solid #34db66ff; border-radius:6px;">
@@ -288,7 +288,7 @@ tree /cluster/projects/nn9987k/UiO_BW_2025/HPC101/
 
 <pre><code>
 
-tree /cluster/projects/nn9987k/UiO_BW_2025/HPC101/
+tree /cluster/projects/nn9987k/UiO_BW_2026/HPC101/
 └── BLASTExample
     ├── amylase.Bgramini.fasta
     └── Bacteroides51.faa
@@ -308,7 +308,7 @@ As you can see there are multiple files here. Let's copy the two fasta files **.
 
 
 ```
-cp tree /cluster/projects/nn9987k/UiO_BW_2025/HPC101/BLASTExample/*.* $LOCALSCRATCH
+cp tree /cluster/projects/nn9987k/UiO_BW_2026/HPC101/BLASTExample/*.* $LOCALSCRATCH
 cd $LOCALSCRATCH/
 ls
 ```
@@ -641,7 +641,7 @@ date
   <div class="callout-title">💡 Note</div>
   A copy of this script is storage in 
     <pre><code>
-  /cluster/projects/nn9987k/UiO_BW_2025/HPC101/SLURM/myfirstsbatch.SLURM.sh
+  /cluster/projects/nn9987k/UiO_BW_2026/HPC101/SLURM/myfirstsbatch.SLURM.sh
   </code></pre>
 </div>
 
@@ -656,7 +656,7 @@ cd /cluster/projects/nn9987k/$USER
 2) Use the command sbatch to launch the job:
 
 ```bash
-sbatch /cluster/projects/nn9987k/UiO_BW_2025/HPC101/SLURM/myfirstsbatch.SLURM.sh
+sbatch /cluster/projects/nn9987k/UiO_BW_2026/HPC101/SLURM/myfirstsbatch.SLURM.sh
 ```
 ## Monitoring the jobs by squeue
 
@@ -759,10 +759,10 @@ I slept for 10 seconds
 
 ### Debunging errors during sbatch execution:
 
-Let's run the following script ```/cluster/projects/nn9987k/UiO_BW_2025/HPC101/SLURM/mysecondbath.SLURM.sh ``` that launches a job to sleep for 20 seconds and then create a text file ```20.txt```
+Let's run the following script ```/cluster/projects/nn9987k/UiO_BW_2026/HPC101/SLURM/mysecondbath.SLURM.sh ``` that launches a job to sleep for 20 seconds and then create a text file ```20.txt```
 
 ```bash
-sbatch /cluster/projects/nn9987k/UiO_BW_2025/HPC101/SLURM/mysecondbath.SLURM.sh
+sbatch /cluster/projects/nn9987k/UiO_BW_2026/HPC101/SLURM/mysecondbath.SLURM.sh
 ```
 Let's list the results:
 
@@ -803,7 +803,7 @@ more slurm-MySbatchScript_14027942.err
 It looks like the error is in line 32, let's take a look of the slurm script:
 
 ```bash
-less +32 -N tree /cluster/projects/nn9987k/UiO_BW_2025/HPC101/SLURM/mysecondbath.SLURM.sh
+less +32 -N tree /cluster/projects/nn9987k/UiO_BW_2026/HPC101/SLURM/mysecondbath.SLURM.sh
 ```
 
 <div style="background:#f3f3f3; padding:12px 16px; border-left:6px solid #34db66ff; border-radius:6px;">
@@ -817,7 +817,7 @@ less +32 -N tree /cluster/projects/nn9987k/UiO_BW_2025/HPC101/SLURM/mysecondbath
 Changing the error in that line will correct the code. Let's make a copy and then change that line. 
 
 ```bash
-cp tree /cluster/projects/nn9987k/UiO_BW_2025/HPC101/SLURM/mysecondbath.SLURM.sh /cluster/projects/nn9987k/$USER
+cp tree /cluster/projects/nn9987k/UiO_BW_2026/HPC101/SLURM/mysecondbath.SLURM.sh /cluster/projects/nn9987k/$USER
 sed -i.back '32s/ech/echo/' mysecondbath.SLURM.sh
 
 ```
@@ -928,7 +928,7 @@ date
 
 ## Copying data to local node for faster computation
 
-cp tree /cluster/projects/nn9987k/UiO_BW_2025/HPC101/BLASTExample/*.* $LOCALSCRATCH
+cp tree /cluster/projects/nn9987k/UiO_BW_2026/HPC101/BLASTExample/*.* $LOCALSCRATCH
 cd $LOCALSCRATCH/
 ls
 
@@ -970,7 +970,7 @@ date
 We can submit the script by:
 
 ```bash
-sbatch /cluster/projects/nn9987k/UiO_BW_2025/HPC101/SLURM/blast.SLRUM.sh
+sbatch /cluster/projects/nn9987k/UiO_BW_2026/HPC101/SLURM/blast.SLRUM.sh
 
 ```
 

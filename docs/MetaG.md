@@ -942,23 +942,29 @@ ggsave(QCK2HM,
 
 Last session we found the data generated in the workshop it is indeed usable. So now we can follow the following pipeline to recover MAGs and predict Taxonomy (who is there?) and Functional annotation (What are they doing?).
 
+<div class="callout callout-note">
+  <div class="callout-title">💡 Note</div>
+   All the results for the jobs are available at:
+   ```/cluster/projects/nn9987k/UiO_BW_2026/metaG/results```
+</div>
+
 ## 1. Cleanning the reads with Chopper:
 
 As we have 12 fastq files:
 
 ```bash
-/cluster/projects/nn9987k/UiO_BW_2025/metaG/rawdata/FastPrep_1.fastq.gz
-/cluster/projects/nn9987k/UiO_BW_2025/metaG/rawdata/FastPrep_2.fastq.gz
-/cluster/projects/nn9987k/UiO_BW_2025/metaG/rawdata/FastPrep_3.fastq.gz
-/cluster/projects/nn9987k/UiO_BW_2025/metaG/rawdata/FastPrep_4.fastq.gz
-/cluster/projects/nn9987k/UiO_BW_2025/metaG/rawdata/Vortex_1.fastq.gz
-/cluster/projects/nn9987k/UiO_BW_2025/metaG/rawdata/Vortex_2.fastq.gz
-/cluster/projects/nn9987k/UiO_BW_2025/metaG/rawdata/Vortex_3.fastq.gz
-/cluster/projects/nn9987k/UiO_BW_2025/metaG/rawdata/Vortex_4.fastq.gz
-/cluster/projects/nn9987k/UiO_BW_2025/metaG/rawdata/Vortex_SRE_1.fastq.gz
-/cluster/projects/nn9987k/UiO_BW_2025/metaG/rawdata/Vortex_SRE_2.fastq.gz
-/cluster/projects/nn9987k/UiO_BW_2025/metaG/rawdata/Vortex_SRE_3.fastq.gz
-/cluster/projects/nn9987k/UiO_BW_2025/metaG/rawdata/Vortex_SRE_4.fastq.gz
+/cluster/projects/nn9987k/UiO_BW_2026/metaG/rawdata/FastPrep_1.fastq.gz
+/cluster/projects/nn9987k/UiO_BW_2026/metaG/rawdata/FastPrep_2.fastq.gz
+/cluster/projects/nn9987k/UiO_BW_2026/metaG/rawdata/FastPrep_3.fastq.gz
+/cluster/projects/nn9987k/UiO_BW_2026/metaG/rawdata/FastPrep_4.fastq.gz
+/cluster/projects/nn9987k/UiO_BW_2026/metaG/rawdata/Vortex_1.fastq.gz
+/cluster/projects/nn9987k/UiO_BW_2026/metaG/rawdata/Vortex_2.fastq.gz
+/cluster/projects/nn9987k/UiO_BW_2026/metaG/rawdata/Vortex_3.fastq.gz
+/cluster/projects/nn9987k/UiO_BW_2026/metaG/rawdata/Vortex_4.fastq.gz
+/cluster/projects/nn9987k/UiO_BW_2026/metaG/rawdata/Vortex_SRE_1.fastq.gz
+/cluster/projects/nn9987k/UiO_BW_2026/metaG/rawdata/Vortex_SRE_2.fastq.gz
+/cluster/projects/nn9987k/UiO_BW_2026/metaG/rawdata/Vortex_SRE_3.fastq.gz
+/cluster/projects/nn9987k/UiO_BW_2026/metaG/rawdata/Vortex_SRE_4.fastq.gz
 ```
 We should clean this for this, instead of running sbatch 12 times we can use a useful feature of the HPC that is parallelization by [Array jobs](https://documentation.sigma2.no/jobs/job_scripts/array_jobs.html).
 
@@ -1083,7 +1089,7 @@ date
 <div class="callout callout-note">
   <div class="callout-title">💡 Note</div>
   Users can submit this template
- <pre><code>/cluster/projects/nn9987k/UiO_BW_2025/metaG/scripts/1_chopper.SLURM.sh</code></pre>
+ <pre><code>/cluster/projects/nn9987k/UiO_BW_2026/metaG/scripts/1_chopper.SLURM.sh</code></pre>
 </div>
 
 
@@ -1097,8 +1103,8 @@ And we can run as follow:
 
 ```bash
 cd /cluster/projects/nn9987k/$USER/
-ls -1 /cluster/projects/nn9987k/UiO_BW_2025/metaG/rawdata/|sed 's/.fastq.gz//g' > SampleList.txt
-sbatch -a 1-12 /cluster/projects/nn9987k/UiO_BW_2025/metaG/scripts/1_chopper.SLURM.sh /cluster/projects/nn9987k/UiO_BW_2025/metaG/SampleList.txt /cluster/projects/nn9987k/UiO_BW_2025/metaG/rawdata/  /cluster/projects/nn9987k/$USER/metaG/results/Chopper && mkdir -p /cluster/projects/nn9987k/$USER/metaG/results/Chopper
+ls -1 /cluster/projects/nn9987k/UiO_BW_2026/metaG/rawdata/|sed 's/.fastq.gz//g' > SampleList.txt
+sbatch -a 1-12 /cluster/projects/nn9987k/UiO_BW_2026/metaG/scripts/1_chopper.SLURM.sh /cluster/projects/nn9987k/UiO_BW_2026/metaG/SampleList.txt /cluster/projects/nn9987k/UiO_BW_2026/metaG/rawdata/  /cluster/projects/nn9987k/$USER/metaG/results/Chopper && mkdir -p /cluster/projects/nn9987k/$USER/metaG/results/Chopper
 ```
 
 This will produce a directory With the following files:
@@ -1240,8 +1246,10 @@ date
 To run we can do something like:
 
 ```bash
-sbatch /cluster/projects/nn9987k/UiO_BW_2025/metaG/scripts/2_flye.SLURM.chr.sh MetaAss /cluster/projects/nn9987k/$USER/metaG/results/Chopper /cluster/projects/nn9987k/$USER/metaG/results/FlyAssembly && mkdir -p /cluster/projects/nn9987k/$USER/metaG/results/FlyAssembly
+sbatch /cluster/projects/nn9987k/UiO_BW_2026/metaG/scripts/2_flye.SLURM.chr.sh MetaAss /cluster/projects/nn9987k/$USER/metaG/results/Chopper /cluster/projects/nn9987k/$USER/metaG/results/FlyAssembly && mkdir -p /cluster/projects/nn9987k/$USER/metaG/results/FlyAssembly
 ```
+
+
 ## 3. Polishing.
 
 A basic model of how polishing works is that the polisher stacks all relevant reads on top of the genome and decides for each position whether the present nucleotide letter is the best representative for that position, or not. There are several sources of variation that make draft assemblies polishable. The main sources are multi-strain variation from closely related species as well as incorporation of sequencing errors during the sequencing process. Ideally, assemblers would be perfect, and we wouldn't have to perform polishing. But because of some noise or artefacts that are present in our data, we might make our genomes more truthful to their biological origin by performing these polishing steps.
@@ -1401,7 +1409,7 @@ date
 We can submit it by:
 
 ```bash
-sbatch /cluster/projects/nn9987k/UiO_BW_2025/metaG/scripts/3_Medaka.GPU.SLURM.sh FlyAssemblyPolished /cluster/projects/nn9987k/$USER/metaG/results/Chopper/cluster/projects/nn9987k/$USER/metaG/results/FlyAssembly/MetaAss.flye.outdir /cluster/projects/nn9987k/$USER/metaG/results/MedakaPolished && mkdir -p /cluster/projects/nn9987k/$USER/metaG/results/MedakaPolished
+sbatch /cluster/projects/nn9987k/UiO_BW_2026/metaG/scripts/3_Medaka.GPU.SLURM.sh FlyAssemblyPolished /cluster/projects/nn9987k/$USER/metaG/results/Chopper/cluster/projects/nn9987k/$USER/metaG/results/FlyAssembly/MetaAss.flye.outdir /cluster/projects/nn9987k/$USER/metaG/results/MedakaPolished && mkdir -p /cluster/projects/nn9987k/$USER/metaG/results/MedakaPolished
 ```
 
 ### Comparing Assemblies before and after polishing:
@@ -1437,8 +1445,8 @@ As we can see these are fasta files, let's corroborate these are fasta files:
 1) Let's assign this into a variables to easy manipulate files:
 
 ```bash
-FLYE="/cluster/projects/nn9987k/UiO_BW_2025/metaG/results/FlyAssemblyBIO326_25/MetaAssBIO326_25.flye.outdir/assembly.fasta"
-MEDAKA="/cluster/projects/nn9987k/UiO_BW_2025/metaG/results/MedakaPolished/FlyAssemblyBIO326_25Polished.medaka.dir/FlyAssemblyBIO326_25Polished.medaka.consensus.fasta"
+FLYE="/cluster/projects/nn9987k/UiO_BW_2026/metaG/results/FlyAssemblyBIO326_25/MetaAssBIO326_25.flye.outdir/assembly.fasta"
+MEDAKA="/cluster/projects/nn9987k/UiO_BW_2026/metaG/results/MedakaPolished/FlyAssemblyBIO326_25Polished.medaka.dir/FlyAssemblyBIO326_25Polished.medaka.consensus.fasta"
 ```
 
 To check we can use ```less```
@@ -1482,7 +1490,7 @@ We can plot this result table:
 ```bash
 conda activate /cluster/projects/nn9987k/.share/conda_environments/R_env/
 cd /cluster/projects/nn9987k/$USER/metaG/results/
-Rscript /cluster/projects/nn9987k/UiO_BW_2025/metaG/scripts/assemblyStats.r  /cluster/projects/nn9987k/$USER/metaG/results/Flye.Medaka.stats.tsv
+Rscript /cluster/projects/nn9987k/UiO_BW_2026/metaG/scripts/assemblyStats.r  /cluster/projects/nn9987k/$USER/metaG/results/Flye.Medaka.stats.tsv
 ```
 
 This producess the plot:
@@ -1718,7 +1726,7 @@ The script needs 4 arguments:
 Let's run it:
 
 ```bash
- sbatch /cluster/projects/nn9987k/UiO_BW_2025/metaG/scripts/4_Binning.SLURM.sh MetaBiningPolished /cluster/projects/nn9987k/$USER/metaG/results/Chopper /cluster/projects/nn9987k/$USER/metaG/results/MedakaPolished/FlyAssemblyPolished.medaka.dir  /cluster/projects/nn9987k/$USER/metaG/results/MetaBiningPolished && mkdir -p /cluster/projects/nn9987k/$USER/metaG/results/MetaBiningPolished
+ sbatch /cluster/projects/nn9987k/UiO_BW_2026/metaG/scripts/4_Binning.SLURM.sh MetaBiningPolished /cluster/projects/nn9987k/$USER/metaG/results/Chopper /cluster/projects/nn9987k/$USER/metaG/results/MedakaPolished/FlyAssemblyPolished.medaka.dir  /cluster/projects/nn9987k/$USER/metaG/results/MetaBiningPolished && mkdir -p /cluster/projects/nn9987k/$USER/metaG/results/MetaBiningPolished
 ```
 
 After running for 20 min you will end up with a folder like:
@@ -1924,7 +1932,7 @@ outdir=$6 #output directory
 To run:
 
 ```bash
-sbatch /cluster/projects/nn9987k/UiO_BW_2025/metaG/scripts/5_drep.SLURM.sh DEREP /cluster/projects/nn9987k/$USER/metaG/results/MetaBiningPolished/MetaBiningPolished.Binning.dir fasta 70 5 /cluster/projects/nn9987k/$USER/metaG/results/DREPLICATION && mkdir -p /cluster/projects/nn9987k/$USER/metaG/results/DREPLICATION
+sbatch /cluster/projects/nn9987k/UiO_BW_2026/metaG/scripts/5_drep.SLURM.sh DEREP /cluster/projects/nn9987k/$USER/metaG/results/MetaBiningPolished/MetaBiningPolished.Binning.dir fasta 70 5 /cluster/projects/nn9987k/$USER/metaG/results/DREPLICATION && mkdir -p /cluster/projects/nn9987k/$USER/metaG/results/DREPLICATION
 ```
 
 After running we should end with a file structure like this:
@@ -2190,7 +2198,7 @@ DRAM scipt requires the following arguments:
 Use the following sbatch line to run:
 
 ```bash
-sbatch cluster/projects/nn9987k/UiO_BW_2025/metaG/scripts/6a_DRAM.SLURM.sh\
+sbatch cluster/projects/nn9987k/UiO_BW_2026/metaG/scripts/6a_DRAM.SLURM.sh\
 /cluster/projects/nn9987k/$USER/metaG/results/DREPLICATION/DEREP.DREP.70.5.out/dereplicated_genomes \
 fasta \
 /cluster/projects/nn9987k/$USER/metaG/results/DRAM && \
@@ -2396,7 +2404,7 @@ This script requires the following arguments:
 **Running compareM2**
 
 ```bash
-sbatch cluster/projects/nn9987k/UiO_BW_2025/metaG/scripts/6b_CompareM2.SLURM.sh /
+sbatch cluster/projects/nn9987k/UiO_BW_2026/metaG/scripts/6b_CompareM2.SLURM.sh /
 /cluster/projects/nn9987k/$USER/metaG/results/DREPLICATION/DEREP_BIO326_25.DREP.70.5.out/dereplicated_genomes \
 /cluster/projects/nn9987k/$USER/metaG/results/COMPAREM2 && \
 mkdir -p /cluster/projects/nn9987k/$USER/metaG/results/COMPAREM2
@@ -2448,7 +2456,7 @@ assembly-stats  benchmarks  checkm2  gtdbtk  metadata.tsv  report_14391991.html 
 <div class="callout callout-important">
   <div class="callout-title">⚠️ Important</div>
   If you were not able to produce some of the files you can copy from 
-	<pre><code>/cluster/projects/nn9987k/UiO_BW_2025/metaG/results</code></pre>
+	<pre><code>/cluster/projects/nn9987k/UiO_BW_2026/metaG/results</code></pre>
 </div>
 
 ## 7. Visualization.
@@ -2467,7 +2475,7 @@ The workflow, utilizes the PhyloPhlAn tool to produce a phylogenetic tree of the
 We can run this into an interactive job:
 
 ```bash
-/cluster/projects/nn9987k/UiO_BW_2025/HPC101/SLURM/srun.prarameters.Nonode.Account.sh 16 10G normal,bigmem,hugemem 20G nn9987k 04:00:00
+/cluster/projects/nn9987k/UiO_BW_2026/HPC101/SLURM/srun.prarameters.Nonode.Account.sh 16 10G normal,bigmem,hugemem 20G nn9987k 04:00:00
 
 ```
 
@@ -2476,7 +2484,7 @@ Then PhyloPhlAn needs the amminoacid translated sequences from our MAGs. Let's u
 ```bash
 mkdir -p $LOCALSCRATCH/ProteinPredictions && cd $LOCALSCRATCH
 rsync -aLhv \
-/cluster/projects/nn9987k/UiO_BW_2025/metaG/results/COMPAREM2/CompareM.out.dir/samples/MetaBiningBIO326_25Polished.M*/prokka/*.faa \
+/cluster/projects/nn9987k/UiO_BW_2026/metaG/results/COMPAREM2/CompareM.out.dir/samples/MetaBiningBIO326_25Polished.M*/prokka/*.faa \
 ProteinPredictions/
 ```
 `
@@ -2539,8 +2547,8 @@ We can use the the [MetaGVisualToolBox/GenoTaxoTree.R](https://github.com/TheMEM
 Let's gather the needed data from COMPAREM2
 
 ```bash
-rsync -aLhv /cluster/projects/nn9987k/UiO_BW_2025/metaG/results/COMPAREM2/CompareM.out.dir/checkm2/quality_report.tsv .
-rsync -aLhv /cluster/projects/nn9987k/UiO_BW_2025/metaG/results/COMPAREM2/CompareM.out.dir/gtdbtk/gtdbtk.bac120.summary.tsv .
+rsync -aLhv /cluster/projects/nn9987k/UiO_BW_2026/metaG/results/COMPAREM2/CompareM.out.dir/checkm2/quality_report.tsv .
+rsync -aLhv /cluster/projects/nn9987k/UiO_BW_2026/metaG/results/COMPAREM2/CompareM.out.dir/gtdbtk/gtdbtk.bac120.summary.tsv .
 ```
 
 The GenoTaxoTree.R script needs:
@@ -2949,7 +2957,7 @@ date
 
 ```bash
 cd /cluster/projects/nn9987k/$USER
-sbatch /cluster/projects/nn9987k/UiO_BW_2025/metaG/scripts/7_CoverM.SLURM.sh /cluster/projects/nn9987k/$USER/metaG/results/Chopper /cluster/projects/nn9987k/$USER/metaG/results/DREPLICATION/DEREP.DREP.70.5.out/dereplicated_genomes fasta /cluster/projects/nn9987k/$USER/metaG/results/COVERM && mkdir -p /cluster/projects/nn9987k/$USER/metaG/results/COVERM
+sbatch /cluster/projects/nn9987k/UiO_BW_2026/metaG/scripts/7_CoverM.SLURM.sh /cluster/projects/nn9987k/$USER/metaG/results/Chopper /cluster/projects/nn9987k/$USER/metaG/results/DREPLICATION/DEREP.DREP.70.5.out/dereplicated_genomes fasta /cluster/projects/nn9987k/$USER/metaG/results/COVERM && mkdir -p /cluster/projects/nn9987k/$USER/metaG/results/COVERM
 ```
 
 This will produce a tsv table: 

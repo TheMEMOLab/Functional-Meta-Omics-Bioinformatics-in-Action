@@ -68,7 +68,7 @@ tmux new -s FRAGPIPE
 2) Ask for an interactive Job
 
 ```bash
-bash /cluster/projects/nn9987k/UiO_BW_2025/HPC101/SLURM/srun.prarameters.Nonode.Account.sh 14 88G normal,bigmem,hugemem 120G nn9987k 08:00:00
+bash /cluster/projects/nn9987k/UiO_BW_2026/HPC101/SLURM/srun.prarameters.Nonode.Account.sh 14 88G normal,bigmem,hugemem 120G nn9987k 08:00:00
 ```
 
 <div class="callout callout-warning">
@@ -81,8 +81,8 @@ bash /cluster/projects/nn9987k/UiO_BW_2025/HPC101/SLURM/srun.prarameters.Nonode.
 
 ```bash
 cd $LOCALSCRATCH
-rsync -aPhLv /cluster/projects/nn9987k/UiO_BW_2025/metaP/ToyData/TimsTOFData .
-rsync -aPhLv /cluster/projects/nn9987k/UiO_BW_2025/metaP/ToyData/Database .
+rsync -aPhLv /cluster/projects/nn9987k/UiO_BW_2026/metaP/ToyData/TimsTOFData .
+rsync -aPhLv /cluster/projects/nn9987k/UiO_BW_2026/metaP/ToyData/Database .
 ```
 
 We should end with something like: 
@@ -111,7 +111,7 @@ tree -d -L 2
 
 
 ```bash
-rsync -aPLhv /cluster/projects/nn9987k/UiO_BW_2025/metaP/ToyData/ManifestCtr.tsv .
+rsync -aPLhv /cluster/projects/nn9987k/UiO_BW_2026/metaP/ToyData/ManifestCtr.tsv .
 ```
 
 It looks like this:
@@ -269,7 +269,7 @@ We can exit the computer now!
 To do this let's use a Cow data and not a Fish data. Ask for a computer node:
 
 ```bash
-bash /cluster/projects/nn9987k/UiO_BW_2025/HPC101/SLURM/srun.prarameters.Nonode.Account.sh 4 10G normal,bigmem,hugemem 100G nn9987k 08:00:00
+bash /cluster/projects/nn9987k/UiO_BW_2026/HPC101/SLURM/srun.prarameters.Nonode.Account.sh 4 10G normal,bigmem,hugemem 100G nn9987k 08:00:00
 ```
 
 Copy the FragPipe psm.tsv results and the MSFrager results
@@ -277,7 +277,7 @@ Copy the FragPipe psm.tsv results and the MSFrager results
 
 ```bash
 cd $LOCALSCRATCH
-rsync -aPLhv /cluster/projects/nn9987k/UiO_BW_2025/metaP/CowFragPipeResults/* .
+rsync -aPLhv /cluster/projects/nn9987k/UiO_BW_2026/metaP/CowFragPipeResults/* .
 ```
 
 Activate the conda FragPipe environment:
