@@ -1129,6 +1129,98 @@ The arguments are:
     - Iniput dir
     -Output dir
 
+#### Let's try to assembly a single sample to check how Fly works: 
+
+1) Ask for an interactive NODE:
+
+<div class="callout callout-note">
+  <div class="callout-title">💡 Note</div>
+  The following script can activate an interactive job:
+</div>
+
+```bash
+/cluster/projects/nn9987k/UiO_BW_2026/HPC101/SLURM/srun.prarameters.Nonode.Account.sh 12 20G normal,bigmem,hugemem 20G nn9987k 02:00:00
+
+```
+2) Transfer one of the Chopped files to the localscratch for faster computation:
+
+
+```
+rsync -aPLhv /cluster/projects/nn9987k/UiO_BW_2026/metaG/results/Chopper/FastPrep_1.chopper.fq.gz  $LOCALSCRATCH && cd $LOCALSCRATCH
+
+```
+
+3) Activate the conda environment
+
+```bash
+
+module load Anaconda3/2022.10
+eval "$(conda shell.bash hook)"
+conda activate /cluster/projects/nn9987k/.share/conda_environments/MetaG_Assembly_And_Binning
+
+4) Run Fly with the ```--meta``` flag
+
+```bash
+flye \
+--nano-raw FastPrep_1.chopper.fq.gz \
+--meta \
+--out-dir FastPrep_1.flye.outdir \
+-t $SLURM_CPUS_ON_NODE
+```
+
+5) Inspect the results:
+
+```bash
+cd FastPrep_1.flye.outdir/
+```
+
+After running Fly will assembly the reads into contigs in a file named ```assembly.fasta```
+
+#### Check the longest and shortest contig
+
+We can use some scripts to check this:
+
+- Define a variable for our scripts
+```bash
+SCR='/cluster/projects/nn9987k/UiO_BW_2026/metaG/scripts/'
+```
+
+Check the longest
+
+```bash
+perl $SCR/oneliner.pl assembly.fasta | perl $SCR/len.pl |sort -k 2,2nr|head -1
+
+```
+check the shortest
+
+```bash
+perl $SCR/oneliner.pl assembly.fasta | perl $SCR/len.pl |sort -k 2,2nr|tail -1
+```
+
+Same information can be extracted using the assembly stats command:
+
+```bash
+assembly-stats assembly.fasta
+```
+
+<details>
+
+```
+sum = 2780252, n = 132, ave = 21062.52, largest = 121895
+N50 = 28207, n = 31
+N60 = 24371, n = 42
+N70 = 19936, n = 54
+N80 = 16772, n = 69
+N90 = 10495, n = 90
+N100 = 701, n = 132
+N_count = 0
+Gaps = 0
+```
+
+</details>
+
+### To submit all the fastqfiles at a time to perform a "Co-Assemlby"
+
 <details>
 
 <div style="background:#f3f3f3; padding:12px 16px; border-left:6px solid #95db34ff; border-radius:6px;">
