@@ -1205,7 +1205,7 @@ assembly-stats assembly.fasta
 
 <details>
 
-```
+```bash
 sum = 2780252, n = 132, ave = 21062.52, largest = 121895
 N50 = 28207, n = 31
 N60 = 24371, n = 42
