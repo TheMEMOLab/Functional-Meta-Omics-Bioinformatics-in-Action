@@ -1145,7 +1145,7 @@ The arguments are:
 2) Transfer one of the Chopped files to the localscratch for faster computation:
 
 
-```
+```bash
 rsync -aPLhv /cluster/projects/nn9987k/UiO_BW_2026/metaG/results/Chopper/FastPrep_1.chopper.fq.gz  $LOCALSCRATCH && cd $LOCALSCRATCH
 
 ```
@@ -1365,6 +1365,83 @@ Medaka needs two parameters to run:
 
 - Fasta file of the assembly.
 - Fastq files used for the assembly.
+
+#### Let's try one sample using our assembly avobe, if you close your session the assembly can be obtained from ```/cluster/projects/nn9987k/UiO_BW_2026/metaG/oneSample/FastPrep_1.flye.outdir ```
+
+1) Activate MEDAKA environment
+
+```bash
+module load Miniconda3/23.10.0-1
+eval "$(conda shell.bash hook)"
+conda activate /cluster/projects/nn9987k/.share/conda_environments/MEDAKA
+```
+
+2) Check that fasta file and fastq file is present
+
+```bash
+find . -type f \( -name "*.fasta" -o -name "*.fq.gz" \) | grep -q . && echo "all files are here" || (echo "missing file" >&2; exit 1)
+```
+
+3) Run MEDAKA
+
+```bash
+
+ medaka_consensus \
+ -i FastPrep_1.chopper.fq.gz \
+ -d FastPrep_1.flye.outdir/assembly.fasta \
+ -o FastPrep_1.polished.medaka.dir \
+ -t $SLURM_CPUS_ON_NODE
+
+```
+
+Dtata is now in:
+
+```bash
+ls -l FastPrep_1.polished.medaka.dir/
+```
+
+<details>
+
+```
+-rw-rw-r-- 1 auve auve 16035834 Dec  4 12:44 calls_to_draft.bam
+-rw-rw-r-- 1 auve auve    15680 Dec  4 12:44 calls_to_draft.bam.bai
+-rw-rw-r-- 1 auve auve  2779644 Dec  4 12:45 consensus.fasta
+-rw-rw-r-- 1 auve auve       17 Dec  4 12:45 consensus.fasta.gaps_in_draft_coords.bed
+-rw-rw-r-- 1 auve auve 80059686 Dec  4 12:45 consensus_probs.hdf
+
+```
+
+</details>
+
+
+let's  use assembly-stats to see the metrics:
+
+
+```bash
+cluster/projects/nn9987k/.share/conda_environments/MetaG_Assembly_And_Binning/bin/assembly-stats FastPrep_1.polished.medaka.dir/consensus.fasta
+
+```
+
+<details>
+
+```
+stats for FastPrep_1.polished.medaka.dir/consensus.fasta
+sum = 2778032, n = 132, ave = 21045.70, largest = 121810
+N50 = 28191, n = 31
+N60 = 24366, n = 42
+N70 = 19923, n = 54
+N80 = 16760, n = 69
+N90 = 10438, n = 90
+N100 = 702, n = 132
+N_count = 0
+Gaps = 0
+
+```
+
+</details>
+
+
+#### Submit the complete dataset:
 
 
 <details>
@@ -1640,6 +1717,73 @@ contig_1102     3538    2.63017 2.63017 0.516515
 
 Where you need the length of each contig and the deepth sequenced in each experiment. To do this we will map all the reads to the MEDAKA polished assembly using ```minimap2``` and then we will use the ```jgi_summarize_bam_contig_depths``` script to get the depth file.
 
+Let's try this with a simple sample (FastPrep_1), data can be get from ```/cluster/projects/nn9987k/UiO_BW_2026/metaG/oneSample/FastPrep_1.polished.medaka.dir/consensus.fasta```
+
+
+1) Activate the conda environment
+
+```bash
+module load Miniconda3/23.10.0-1
+eval "$(conda shell.bash hook)"
+conda activate /cluster/projects/nn9987k/.share/conda_environments/MetaG_Assembly_And_Binning/
+```
+
+2) Check that the polished assembly and filtered reads are in your current working directory. Copy the files there first if necessary; the polished assembly is named `consensus.fasta`.
+
+```bash
+test -f consensus.fasta && test -f FastPrep_1.chopper.fq.gz && \
+  echo "Both files are here" || echo "Missing consensus.fasta or FastPrep_1.chopper.fq.gz"
+```
+
+3) Map the filtered reads to the polished assembly, convert the alignments to BAM, and sort them:
+
+```bash
+minimap2 -ax map-ont -t "$SLURM_CPUS_ON_NODE" \
+  consensus.fasta FastPrep_1.chopper.fq.gz > FastPrep_1.assembly.sam
+
+samtools view -@ "$SLURM_CPUS_ON_NODE" -bS FastPrep_1.assembly.sam \
+  > FastPrep_1.assembly.bam && rm FastPrep_1.assembly.sam
+
+samtools sort -@ "$SLURM_CPUS_ON_NODE" \
+  FastPrep_1.assembly.bam > FastPrep_1.assembly.sorted.bam
+```
+
+4) Calculate the mean depth for each contig. MetaBAT2 uses the full depth table; MaxBin2 uses a two-column table containing the contig name and mean depth.
+
+```bash
+jgi_summarize_bam_contig_depths \
+  --outputDepth FastPrep_1.depth.txt \
+  FastPrep_1.assembly.sorted.bam
+
+cut -f1,3 FastPrep_1.depth.txt | tail -n+2 > FastPrep_1.depth_maxbin.txt
+```
+
+5) Rename the assembly for this sample and run MetaBAT2 and MaxBin2 in parallel. This requires at least two allocated CPUs; each tool receives half of them.
+
+```bash
+input="FastPrep_1"
+mv consensus.fasta "$input.assembly.fasta"
+
+cpu=$((SLURM_CPUS_ON_NODE / 2))
+echo "Running each binning tool with $cpu CPUs"
+
+time parallel -j2 ::: "metabat2 \
+  -i $input.assembly.fasta \
+  -a $input.depth.txt \
+  -m 1500 \
+  --seed 100 \
+  -t $cpu \
+  --unbinned \
+  -o $input.Metabat2" \
+  "run_MaxBin.pl \
+  -contig $input.assembly.fasta \
+  -out $input.MaxBin.out \
+  -abund $input.depth_maxbin.txt \
+  -thread $cpu"
+```
+
+The bin files are written with the `FastPrep_1.Metabat2` and `FastPrep_1.MaxBin.out` prefixes. MetaBAT2 also writes unbinned contigs because `--unbinned` is enabled.
+
 <details>
 
 <div style="background:#f3f3f3; padding:12px 16px; border-left:6px solid #95db34ff; border-radius:6px;">
@@ -1715,7 +1859,7 @@ cd $input.Binning.dir
 
 echo "Copy fq file"
 
-time $RSYNC $READIR/$input.chopper.fq.gz .
+time zcat $READIR/*.gz |pigz -p $SLURM_CPUS_ON_NODE > $input.fq.gz
 
 echo "Copy assembly"
 
